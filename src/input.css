@@ -4,16 +4,18 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    overflow-x: clip;
+    overflow-x: hidden;
+    max-width: 100vw;
   }
   body {
     background-color: #F6F3EC;
     color: #222222;
     font-family: 'Inter', 'Noto Sans Georgian', sans-serif;
-    overflow-x: clip;
+    overflow-x: hidden;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
     width: 100%;
+    max-width: 100vw;
     min-height: 100%;
   }
   
@@ -250,7 +252,12 @@ a, button {
 .cal-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 6px;
+  gap: 4px;
+}
+@media (min-width: 640px) {
+  .cal-grid {
+    gap: 6px;
+  }
 }
 .cal-grid .wd {
   text-align: center;
@@ -315,30 +322,50 @@ a, button {
   background: transparent;
 }
 .slot-btn {
-  padding: 6px 2px;
+  padding: 8px 4px;
   border-radius: 8px;
   border: 1px solid #D8C4B6;
   background: #ffffff;
   color: #3B5E63;
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
   text-align: center;
   box-shadow: 0 1px 2px rgba(28, 61, 99, 0.03);
   white-space: nowrap;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 @media (min-width: 640px) {
   .slot-btn {
     padding: 7px 6px;
     font-size: 0.76rem;
     border-radius: 10px;
+    min-height: auto;
   }
 }
 .slot-btn:hover {
   border-color: #1C3D63;
   color: #1C3D63;
   background: #FAF7F2;
+}
+
+/* Universal mobile input size to prevent iOS Safari auto-zoom (font-size >= 16px) */
+@media screen and (max-width: 768px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
 }
 .slot-btn.sel {
   background: #1C3D63 !important;

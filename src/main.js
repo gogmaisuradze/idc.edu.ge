@@ -572,19 +572,19 @@ function initBookingModal() {
 
   // Inject Modal HTML into the bottom of body
   const modalHTML = `
-    <div id="booking-modal" class="fixed inset-0 z-[150] flex items-center justify-center p-3 sm:p-4 bg-[#1C3D63]/60 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
-      <div class="bg-[#FFFFFF] rounded-[1.5rem] sm:rounded-[2rem] shadow-[0px_25px_60px_rgba(28,61,99,0.25)] border border-[#D8C4B6] max-w-4xl w-full relative transition-all duration-500 transform scale-95 max-h-[92vh] flex flex-col text-left overflow-hidden" id="booking-modal-card">
+    <div id="booking-modal" class="fixed inset-0 z-[150] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#1C3D63]/60 backdrop-blur-md opacity-0 pointer-events-none transition-all duration-300">
+      <div class="bg-[#FFFFFF] rounded-t-[1.75rem] sm:rounded-[2rem] shadow-[0px_25px_60px_rgba(28,61,99,0.25)] border-t sm:border border-[#D8C4B6] max-w-4xl w-full relative transition-all duration-300 transform translate-y-6 sm:translate-y-0 scale-100 sm:scale-95 max-h-[94dvh] sm:max-h-[92vh] flex flex-col text-left overflow-hidden" id="booking-modal-card">
         
         <!-- Pinned Close Button: Fixed to top-right of modal card at all times, NEVER scrolls away -->
-        <button id="close-modal-btn" class="absolute top-7 right-4 sm:top-7 sm:right-7 w-10 h-10 rounded-full bg-white/95 backdrop-blur-md border border-[#D8C4B6] text-[#1C3D63] hover:bg-[#1C3D63] hover:text-white hover:border-[#1C3D63] flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200 focus:outline-none z-50 cursor-pointer hover:scale-105 active:scale-95" aria-label="ფანჯრის დახურვა">
-          <span class="material-symbols-outlined text-2xl">close</span>
+        <button id="close-modal-btn" class="absolute top-4 right-3.5 sm:top-7 sm:right-7 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/95 backdrop-blur-md border border-[#D8C4B6] text-[#1C3D63] hover:bg-[#1C3D63] hover:text-white hover:border-[#1C3D63] flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.12)] transition-all duration-200 focus:outline-none z-50 cursor-pointer hover:scale-105 active:scale-95" aria-label="ფანჯრის დახურვა">
+          <span class="material-symbols-outlined text-xl sm:text-2xl">close</span>
         </button>
 
         <!-- Inner Scrollable Content Area -->
-        <div class="overflow-y-auto p-5 sm:p-7 md:p-8 flex-grow">
+        <div class="overflow-y-auto p-4 sm:p-7 md:p-8 flex-grow -webkit-overflow-scrolling-touch">
           <!-- STEP 1: Interactive Calendar & Booking Form (Metaphora Style) -->
           <div id="booking-step-form">
-          <div class="mb-5 text-left pr-12 sm:pr-0">
+          <div class="mb-4 sm:mb-5 text-left pr-12 sm:pr-0">
             <div class="flex flex-wrap items-center gap-2 mb-2">
               <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E0AC6B]/15 border border-[#E0AC6B]/40 text-[#1C3D63] text-xs font-bold uppercase tracking-wider">
                 <span class="material-symbols-outlined text-sm text-[#E0AC6B]">calendar_month</span>
@@ -615,10 +615,10 @@ function initBookingModal() {
             <p class="text-xs sm:text-sm text-[#3B5E63]">დაჯავშნე ვიზიტი კალენდარში — დაგიდასტურებთ ტელეფონით.</p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 bg-[#FAF7F2]/60 border border-[#D8C4B6] rounded-2xl p-4 sm:p-6 mb-4">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 bg-[#FAF7F2]/60 border border-[#D8C4B6] rounded-2xl p-3 sm:p-6 mb-4">
             
             <!-- Left: Calendar & Time Slots Pane (7 cols) -->
-            <div class="md:col-span-7 bg-white p-4 sm:p-5 rounded-2xl border border-[#D8C4B6]/80 shadow-sm flex flex-col justify-between">
+            <div class="md:col-span-7 bg-white p-3 sm:p-5 rounded-2xl border border-[#D8C4B6]/80 shadow-sm flex flex-col justify-between">
               <div>
                 <!-- Calendar Month & Nav -->
                 <div class="flex items-center justify-between mb-4">
@@ -651,7 +651,7 @@ function initBookingModal() {
                 <!-- Time slots -->
                 <div>
                   <div class="text-[11px] font-bold uppercase tracking-wider text-[#1C3D63] mb-2">აირჩიე დრო</div>
-                  <div class="grid grid-cols-6 gap-1.5 sm:gap-2" id="modal-cal-slots-container">
+                  <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-1.5 sm:gap-2" id="modal-cal-slots-container">
                     <!-- Populated dynamically -->
                   </div>
                 </div>
@@ -694,7 +694,7 @@ function initBookingModal() {
                     <!-- 2. სერვისის / კურსის არჩევანი შესაბამისად -->
                     <div>
                       <label class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1" id="booking-service-label">თერაპიული სერვისი</label>
-                      <select name="service" id="booking-service-select" required class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2.5 text-xs text-[#222222] font-medium shadow-sm transition-all cursor-pointer">
+                      <select name="service" id="booking-service-select" required class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium shadow-sm transition-all cursor-pointer">
                         <!-- Populated dynamically via JS -->
                       </select>
                     </div>
@@ -702,7 +702,7 @@ function initBookingModal() {
                     <!-- 3. ფორმატი -->
                     <div>
                       <label class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1">ფორმატი</label>
-                      <select name="format" id="booking-format-select" class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2 text-xs text-[#222222] cursor-pointer">
+                      <select name="format" id="booking-format-select" class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2 text-base sm:text-xs text-[#222222] cursor-pointer">
                         <option value="პირისპირ" selected>🏢 პირისპირ კაბინეტში (ჭავჭავაძის 2)</option>
                         <option value="ონლაინ">💻 ონლაინ ვიდეოზარი (Google Meet / Zoom)</option>
                       </select>
@@ -788,35 +788,35 @@ function initBookingModal() {
                   <label for="booking-client-name" class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1">
                     სახელი და გვარი <span class="text-red-500">*</span>
                   </label>
-                  <input type="text" id="booking-client-name" name="client_name" required placeholder="მაგ. გიორგი ბერიძე" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-xs text-[#222222] font-medium transition-all shadow-inner">
+                  <input type="text" id="booking-client-name" name="client_name" required placeholder="მაგ. გიორგი ბერიძე" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium transition-all shadow-inner">
                 </div>
 
                 <div>
                   <label for="booking-client-dob" class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1">
                     დაბადების თარიღი <span class="text-red-500">*</span>
                   </label>
-                  <input type="date" id="booking-client-dob" name="birth_date" required class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-xs text-[#222222] font-medium transition-all shadow-inner cursor-pointer">
+                  <input type="date" id="booking-client-dob" name="birth_date" required class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium transition-all shadow-inner cursor-pointer">
                 </div>
 
                 <div>
                   <label for="booking-client-phone" class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1">
                     ტელეფონის ნომერი <span class="text-red-500">*</span>
                   </label>
-                  <input type="tel" id="booking-client-phone" name="client_phone" required placeholder="მაგ. 599 12 34 56" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-xs text-[#222222] font-medium transition-all shadow-inner">
+                  <input type="tel" id="booking-client-phone" name="client_phone" required placeholder="მაგ. 599 12 34 56" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium transition-all shadow-inner">
                 </div>
 
                 <div>
                   <label for="booking-client-email" class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1">
                     ელ. ფოსტა (სურვილისამებრ)
                   </label>
-                  <input type="email" id="booking-client-email" name="client_email" placeholder="example@mail.com" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-xs text-[#222222] font-medium transition-all shadow-inner">
+                  <input type="email" id="booking-client-email" name="client_email" placeholder="example@mail.com" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium transition-all shadow-inner">
                 </div>
 
                 <div class="sm:col-span-2">
                   <label for="booking-client-notes" class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1">
                     შენიშვნა / კომენტარი (სურვილისამებრ)
                   </label>
-                  <input type="text" id="booking-client-notes" name="client_notes" placeholder="დამატებითი დეტალები ან შეკითხვა..." class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-xs text-[#222222] font-medium transition-all shadow-inner">
+                  <input type="text" id="booking-client-notes" name="client_notes" placeholder="დამატებითი დეტალები ან შეკითხვა..." class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium transition-all shadow-inner">
                 </div>
               </div>
             </div>
@@ -888,7 +888,7 @@ function initBookingModal() {
                   <div>
                     <label for="modal-payment-custom-amount" class="text-[10px] text-[#8E8276] block uppercase tracking-wider font-semibold mb-1">საფასური / გადასახდელი თანხა</label>
                     <div class="relative">
-                      <input type="text" id="modal-payment-custom-amount" placeholder="მაგ. 80 ₾ (ან სასურველი თანხა)" class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2 text-xs font-bold text-[#1C3D63] placeholder:font-normal placeholder:text-[#8E8276]/70 transition-all shadow-inner" />
+                      <input type="text" id="modal-payment-custom-amount" placeholder="მაგ. 80 ₾ (ან სასურველი თანხა)" class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2 text-base sm:text-xs font-bold text-[#1C3D63] placeholder:font-normal placeholder:text-[#8E8276]/70 transition-all shadow-inner" />
                     </div>
                   </div>
 
@@ -1733,8 +1733,10 @@ function initBookingModal() {
     if (stepPayment) stepPayment.classList.add('hidden');
     switchBank('bog');
     modal.classList.remove('opacity-0', 'pointer-events-none');
-    modalCard.classList.remove('scale-95');
-    modalCard.classList.add('scale-100');
+    modalCard.classList.remove('scale-95', 'translate-y-6');
+    modalCard.classList.add('scale-100', 'translate-y-0');
+    document.body.style.overflow = 'hidden';
+    document.documentElement.style.overflow = 'hidden';
     if (initialCategory) {
       updateCategory(initialCategory, initialService);
     }
@@ -1742,8 +1744,10 @@ function initBookingModal() {
 
   function closeModal() {
     modal.classList.add('opacity-0', 'pointer-events-none');
-    modalCard.classList.remove('scale-100');
-    modalCard.classList.add('scale-95');
+    modalCard.classList.remove('scale-100', 'translate-y-0');
+    modalCard.classList.add('scale-95', 'translate-y-6');
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     setTimeout(() => {
       if (stepForm) stepForm.classList.remove('hidden');
       if (stepPayment) stepPayment.classList.add('hidden');
@@ -2697,16 +2701,17 @@ function initVideoScrollScrub() {
 }
 
 /* ==========================================================================
-   12. n8n AI Chat Agent Webhook Integration (Premium Glassmorphic Chatbot)
+   12. n8n AI Chat Agent Webhook Integration (Clean Glassmorphic Chatbot)
    ========================================================================== */
 function initN8nChat() {
   if (document.getElementById('n8n-chat-widget')) return;
   
-  // Define default webhook URL. Highly configurable!
+  // Define n8n AI agent webhook URL
   const N8N_WEBHOOK_URL = 'https://meticulous-oyster.pikapod.net/webhook/idc-website-chat';
 
-  // Unique session ID for conversation memory
-  const sessionId = 'session_' + Math.random().toString(36).substring(2, 15);
+  // Session ID for conversation memory
+  let sessionId = 'session_' + Math.random().toString(36).substring(2, 15);
+  let isChatStarted = false;
 
   const styleHTML = `
     <style>
@@ -2763,27 +2768,67 @@ function initN8nChat() {
       #n8n-chat-trigger:hover .chat-logo-img {
         transform: scale(1.08);
       }
-      #n8n-chat-tooltip {
-        opacity: 0;
-        transform: translateY(8px);
-        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-        pointer-events: none;
-      }
-      #n8n-chat-widget:not(.chat-opened):hover #n8n-chat-tooltip {
-        opacity: 1;
-        transform: translateY(0);
-      }
       @media (max-width: 640px) {
+        #n8n-chat-widget.chat-opened {
+          position: fixed !important;
+          inset: 0 !important;
+          width: 100vw !important;
+          height: 100% !important;
+          height: 100dvh !important;
+          z-index: 999999 !important;
+          pointer-events: auto !important;
+          top: 0 !important;
+          bottom: 0 !important;
+          left: 0 !important;
+          right: 0 !important;
+        }
         #n8n-chat-window {
           position: fixed !important;
-          bottom: 5.5rem !important;
-          left: 1rem !important;
-          right: 1rem !important;
-          width: auto !important;
-          max-width: none !important;
-          height: calc(100% - 7rem) !important;
-          max-height: 70vh !important;
-          transform-origin: bottom center !important;
+          inset: 0 !important;
+          top: 0 !important;
+          bottom: 0 !important;
+          left: 0 !important;
+          right: 0 !important;
+          width: 100vw !important;
+          max-width: 100vw !important;
+          height: 100% !important;
+          height: 100dvh !important;
+          max-height: 100dvh !important;
+          border-radius: 0 !important;
+          border: none !important;
+          box-shadow: none !important;
+          margin: 0 !important;
+          z-index: 999999 !important;
+          display: flex !important;
+          flex-direction: column !important;
+          transform-origin: center bottom !important;
+        }
+        #n8n-chat-header {
+          padding-top: max(0.85rem, env(safe-area-inset-top, 0px)) !important;
+          padding-bottom: 0.75rem !important;
+          padding-left: 1rem !important;
+          padding-right: 1rem !important;
+          flex-shrink: 0 !important;
+        }
+        #n8n-chat-start-screen,
+        #n8n-chat-messages {
+          flex: 1 1 0% !important;
+          min-height: 0 !important;
+          padding: 1rem !important;
+          overflow-y: auto !important;
+          -webkit-overflow-scrolling: touch !important;
+        }
+        #n8n-chat-form {
+          padding-top: 0.75rem !important;
+          padding-bottom: max(0.85rem, env(safe-area-inset-bottom, 0px)) !important;
+          padding-left: 1rem !important;
+          padding-right: 1rem !important;
+          background: #FFFFFF !important;
+          flex-shrink: 0 !important;
+        }
+        #n8n-chat-input {
+          font-size: 16px !important;
+          min-height: 46px !important;
         }
       }
     </style>
@@ -2792,24 +2837,17 @@ function initN8nChat() {
   const chatHTML = `
     ${styleHTML}
     <div id="n8n-chat-widget" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[300] font-sans">
-      <!-- Tooltip showing purpose (Hidden on mobile phones, shown on desktop) -->
-      <div id="n8n-chat-tooltip" class="hidden sm:block absolute bottom-20 right-0 mb-3 w-48 bg-[#FFFFFF] border border-[#D8C4B6] text-[#222222] text-[11px] font-semibold px-4 py-2.5 rounded-xl shadow-[0_10px_30px_rgba(28,61,99,0.12)] text-center">
-        ინტელექტუალური ასისტენტი 🔮
-        <div class="text-[9px] text-[#1C3D63] mt-0.5 font-bold uppercase tracking-wider">ჰკითხეთ კალენდარი და სერვისები</div>
-        <div class="absolute bottom-[-5px] right-7 w-2.5 h-2.5 bg-[#FFFFFF] border-r border-b border-[#D8C4B6] rotate-45"></div>
-      </div>
-
       <!-- Floating Action Chat Button with Static Logo & Shimmer Glow -->
-      <button id="n8n-chat-trigger" class="glow-pulse-active relative overflow-hidden w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full bg-[#1C3D63] border-2 border-[#E0AC6B]/80 text-white hover:bg-[#254F7F] flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95" aria-label="IDC ასისტენტი">
+      <button id="n8n-chat-trigger" class="glow-pulse-active relative overflow-hidden w-16 h-16 sm:w-[68px] sm:h-[68px] rounded-full bg-[#1C3D63] border-2 border-[#E0AC6B]/80 text-white hover:bg-[#254F7F] flex items-center justify-center cursor-pointer transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl" aria-label="IDC ასისტენტი">
         <span class="chat-shimmer-sweep"></span>
         <img src="/logo.png" alt="IDC Logo" class="chat-logo-img pointer-events-none" />
       </button>
       
-      <!-- Interactive Frosted Glass Chat Window -->
-      <div id="n8n-chat-window" class="hidden absolute bottom-20 right-0 w-[360px] max-w-[calc(100vw-32px)] h-[500px] max-h-[80vh] flex flex-col bg-[#FFFFFF] border border-[#D8C4B6] rounded-3xl shadow-[0_20px_50px_rgba(28,61,99,0.15)] overflow-hidden transition-all duration-300 scale-95 opacity-0 origin-bottom-right">
+      <!-- Interactive Glass Chat Window -->
+      <div id="n8n-chat-window" class="hidden absolute bottom-20 right-0 w-[360px] max-w-[calc(100vw-32px)] h-[500px] max-h-[80vh] flex flex-col bg-[#FFFFFF] border border-[#D8C4B6] rounded-3xl shadow-[0_20px_50px_rgba(28,61,99,0.18)] overflow-hidden transition-all duration-300 scale-95 opacity-0 origin-bottom-right">
         
         <!-- Header -->
-        <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#D8C4B6] bg-[#F4F7F7]">
+        <div id="n8n-chat-header" class="flex items-center justify-between px-5 py-3.5 border-b border-[#D8C4B6] bg-[#F4F7F7] shrink-0">
           <div class="flex items-center gap-3">
             <div class="relative w-10 h-10 rounded-xl bg-[#1C3D63] border border-[#E0AC6B]/80 flex items-center justify-center p-1.5 shadow-sm shrink-0">
               <img src="/logo.png" alt="IDC Logo" class="w-full h-full object-contain" />
@@ -2817,34 +2855,43 @@ function initN8nChat() {
             </div>
             <div>
               <h3 class="text-sm font-bold text-[#1C3D63] font-headline">IDC ასისტენტი</h3>
-              <p class="text-[10px] text-[#3B5E63] font-semibold uppercase tracking-wider">ონლაინ მხარდაჭერა</p>
+              <p class="text-[10px] text-[#3B5E63] font-semibold uppercase tracking-wider">n8n AI აგენტი</p>
             </div>
           </div>
-          <button id="n8n-chat-close" class="text-[#8E8276] hover:text-[#1C3D63] transition-colors focus:outline-none cursor-pointer">
-            <span class="material-symbols-outlined text-2xl">close</span>
+          <div class="flex items-center gap-1">
+            <button id="n8n-chat-restart" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#8E8276] hover:text-[#1C3D63] hover:bg-black/5 transition-all focus:outline-none cursor-pointer" title="თავიდან დაწყება" aria-label="თავიდან დაწყება">
+              <span class="material-symbols-outlined text-xl">restart_alt</span>
+            </button>
+            <button id="n8n-chat-close" type="button" class="w-9 h-9 rounded-full flex items-center justify-center text-[#8E8276] hover:text-[#1C3D63] hover:bg-black/5 transition-all focus:outline-none cursor-pointer" title="დახურვა" aria-label="დახურვა">
+              <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+          </div>
+        </div>
+        
+        <!-- Start Screen: Only 'დაწყება' Button as Requested -->
+        <div id="n8n-chat-start-screen" class="flex-grow p-6 flex flex-col items-center justify-center text-center bg-[#F4F7F7]/50 space-y-5">
+          <div class="relative w-16 h-16 rounded-2xl bg-[#1C3D63] border-2 border-[#E0AC6B]/80 flex items-center justify-center p-3 shadow-md">
+            <img src="/logo.png" alt="IDC Logo" class="w-full h-full object-contain" />
+          </div>
+          <div class="space-y-1">
+            <h3 class="text-base font-bold text-[#1C3D63] font-headline">IDC ასისტენტი</h3>
+            <p class="text-xs text-[#555555]">პოზიტიური ფსიქოთერაპიის საერთაშორისო ცენტრი</p>
+          </div>
+          <button id="n8n-chat-start-btn" type="button" class="w-full max-w-[200px] py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#1C3D63] to-[#254F7F] hover:from-[#254F7F] hover:to-[#1C3D63] text-white font-bold text-sm sm:text-base border border-[#E0AC6B]/80 shadow-[0_8px_20px_rgba(28,61,99,0.25)] hover:shadow-[0_10px_25px_rgba(28,61,99,0.35)] hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <span class="material-symbols-outlined text-[#E0AC6B] text-xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+            <span>დაწყება</span>
           </button>
         </div>
-        
-        <!-- Messages Area -->
-        <div id="n8n-chat-messages" class="flex-grow p-6 overflow-y-auto space-y-4 flex flex-col bg-[#F4F7F7]/50">
-          <div class="flex flex-col gap-1 max-w-[85%] self-start">
-            <div class="flex items-center gap-2 pl-1 mb-0.5">
-              <div class="w-4 h-4 rounded bg-[#1C3D63] border border-[#E0AC6B]/80 p-0.5 flex items-center justify-center shrink-0">
-                <img src="/logo.png" alt="IDC" class="w-full h-full object-contain" />
-              </div>
-              <span class="text-[9px] text-[#1C3D63] font-bold uppercase tracking-wider">IDC ასისტენტი</span>
-            </div>
-            <div class="bg-[#FFFFFF] border border-[#D8C4B6] text-[#222222] px-4 py-3 rounded-2xl rounded-tl-none text-sm font-medium leading-relaxed shadow-sm">
-              გამარჯობა! 👋<br/><br/>მე ვარ IDC-ის (პოზიტიური ფსიქოთერაპიის საერთაშორისო ცენტრის) ვირტუალური ასისტენტი. როგორ შემიძლია დაგეხმაროთ? 🧠💬
-            </div>
-          </div>
+
+        <!-- Messages Area (Initially Hidden until Started) -->
+        <div id="n8n-chat-messages" class="hidden flex-grow p-5 overflow-y-auto space-y-4 flex flex-col bg-[#F4F7F7]/50">
         </div>
         
-        <!-- Input Form -->
-        <form id="n8n-chat-form" class="p-4 border-t border-[#D8C4B6] bg-[#F4F7F7] flex gap-2.5 items-center">
-          <input id="n8n-chat-input" type="text" placeholder="ჩაწერეთ შეტყობინება..." required class="flex-grow bg-[#FFFFFF] border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-4 py-3 text-sm text-[#222222] placeholder-[#8E8276] transition-colors font-medium"/>
-          <button type="submit" class="w-11 h-11 rounded-xl bg-[#1C3D63] text-white hover:bg-[#254F7F] flex items-center justify-center shrink-0 cursor-pointer shadow-sm transition-all duration-300">
-            <span class="material-symbols-outlined text-2xl text-[#E0AC6B]" style="font-variation-settings: 'FILL' 1;">send</span>
+        <!-- Input Form (Initially Hidden until Started) -->
+        <form id="n8n-chat-form" class="hidden p-3.5 border-t border-[#D8C4B6] bg-[#FFFFFF] flex gap-2 items-center shrink-0">
+          <input id="n8n-chat-input" type="text" placeholder="ჩაწერეთ შეტყობინება..." required class="flex-grow bg-[#F4F7F7] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-[#FFFFFF] focus:outline-none rounded-xl px-4 py-2.5 text-base sm:text-sm text-[#222222] placeholder-[#8E8276] transition-colors font-medium"/>
+          <button type="submit" class="w-10 h-10 rounded-xl bg-[#1C3D63] text-white hover:bg-[#254F7F] flex items-center justify-center shrink-0 cursor-pointer shadow-sm transition-all duration-300">
+            <span class="material-symbols-outlined text-xl text-[#E0AC6B]" style="font-variation-settings: 'FILL' 1;">send</span>
           </button>
         </form>
         
@@ -2858,47 +2905,105 @@ function initN8nChat() {
   const triggerBtn = document.getElementById('n8n-chat-trigger');
   const chatWindow = document.getElementById('n8n-chat-window');
   const closeBtn = document.getElementById('n8n-chat-close');
+  const restartBtn = document.getElementById('n8n-chat-restart');
+  const startScreen = document.getElementById('n8n-chat-start-screen');
+  const startBtn = document.getElementById('n8n-chat-start-btn');
   const chatForm = document.getElementById('n8n-chat-form');
   const chatInput = document.getElementById('n8n-chat-input');
   const chatMessages = document.getElementById('n8n-chat-messages');
 
-  if (!widgetContainer || !triggerBtn || !chatWindow || !closeBtn || !chatForm || !chatInput || !chatMessages) return;
+  if (!widgetContainer || !triggerBtn || !chatWindow || !closeBtn || !chatForm || !chatInput || !chatMessages || !startScreen || !startBtn) return;
 
-  let autoOpenTimeout = null;
+  const updateMobileChatViewport = () => {
+    if (window.innerWidth <= 640 && widgetContainer.classList.contains('chat-opened')) {
+      if (window.visualViewport) {
+        const vpHeight = window.visualViewport.height;
+        const vpTop = window.visualViewport.offsetTop;
+        chatWindow.style.height = `${vpHeight}px`;
+        chatWindow.style.top = `${vpTop}px`;
+        chatWindow.style.bottom = 'auto';
+        chatWindow.style.left = '0px';
+        chatWindow.style.right = '0px';
+        chatWindow.style.width = '100vw';
+      } else {
+        chatWindow.style.height = '100dvh';
+        chatWindow.style.top = '0px';
+        chatWindow.style.bottom = '0px';
+        chatWindow.style.left = '0px';
+        chatWindow.style.right = '0px';
+        chatWindow.style.width = '100vw';
+      }
+      scrollChatToBottom();
+    } else {
+      chatWindow.style.height = '';
+      chatWindow.style.top = '';
+      chatWindow.style.bottom = '';
+      chatWindow.style.left = '';
+      chatWindow.style.right = '';
+      chatWindow.style.width = '';
+    }
+  };
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', updateMobileChatViewport);
+    window.visualViewport.addEventListener('scroll', updateMobileChatViewport);
+  }
+  window.addEventListener('resize', updateMobileChatViewport);
+
+  chatInput.addEventListener('focus', () => {
+    setTimeout(updateMobileChatViewport, 60);
+    setTimeout(updateMobileChatViewport, 250);
+    setTimeout(scrollChatToBottom, 300);
+  });
+  chatInput.addEventListener('blur', () => {
+    setTimeout(updateMobileChatViewport, 60);
+    setTimeout(updateMobileChatViewport, 250);
+  });
 
   const openChat = (initialText = '') => {
-    if (autoOpenTimeout) {
-      clearTimeout(autoOpenTimeout);
-      autoOpenTimeout = null;
-    }
     chatWindow.classList.remove('hidden');
     widgetContainer.classList.add('chat-opened');
     triggerBtn.classList.remove('glow-pulse-active');
+    
+    if (window.innerWidth <= 640) {
+      document.body.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden';
+      updateMobileChatViewport();
+    }
+    
     setTimeout(() => {
       chatWindow.style.transform = 'scale(1)';
       chatWindow.style.opacity = '1';
-      if (initialText && chatInput) {
-        chatInput.value = initialText;
+      
+      if (initialText) {
+        startChatSession(initialText);
+      } else if (isChatStarted && window.innerWidth > 640) {
+        chatInput.focus();
       }
-      chatInput.focus();
+      scrollChatToBottom();
     }, 10);
     triggerBtn.style.transform = 'scale(0) rotate(180deg)';
     triggerBtn.style.opacity = '0';
   };
 
-  // Toggle chat window visibility
   triggerBtn.addEventListener('click', () => {
-    localStorage.setItem('n8n_chat_closed_by_user', 'true');
     openChat();
   });
 
   const closeChat = () => {
-    localStorage.setItem('n8n_chat_closed_by_user', 'true');
     chatWindow.style.transform = 'scale(0.95)';
     chatWindow.style.opacity = '0';
+    document.body.style.overflow = '';
+    document.documentElement.style.overflow = '';
     setTimeout(() => {
       chatWindow.classList.add('hidden');
       widgetContainer.classList.remove('chat-opened');
+      chatWindow.style.height = '';
+      chatWindow.style.top = '';
+      chatWindow.style.bottom = '';
+      chatWindow.style.left = '';
+      chatWindow.style.right = '';
+      chatWindow.style.width = '';
       triggerBtn.classList.add('glow-pulse-active');
       triggerBtn.style.transform = 'scale(1) rotate(0deg)';
       triggerBtn.style.opacity = '1';
@@ -2906,26 +3011,60 @@ function initN8nChat() {
   };
 
   closeBtn.addEventListener('click', closeChat);
+
+  // Restart chat session
+  const restartChat = () => {
+    sessionId = 'session_' + Math.random().toString(36).substring(2, 15);
+    isChatStarted = false;
+    chatMessages.innerHTML = '';
+    chatMessages.classList.add('hidden');
+    chatForm.classList.add('hidden');
+    startScreen.classList.remove('hidden');
+    chatInput.value = '';
+  };
+
+  if (restartBtn) {
+    restartBtn.addEventListener('click', restartChat);
+  }
+
   window.openAIChat = openChat;
   window.closeAIChat = closeChat;
 
-  // Automatically open the chat window after a premium 20s delay, unless user has already closed/opened it in the past
-  if (!localStorage.getItem('n8n_chat_closed_by_user')) {
-    autoOpenTimeout = setTimeout(openChat, 20000);
-  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && widgetContainer.classList.contains('chat-opened')) {
+      closeChat();
+    }
+  });
 
-  // Send message
-  chatForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const userMessage = chatInput.value.trim();
+  // Start chat session with n8n agent
+  const startChatSession = async (messageText = 'დაწყება') => {
+    if (isChatStarted) return;
+    isChatStarted = true;
+
+    startScreen.classList.add('hidden');
+    chatMessages.classList.remove('hidden');
+    chatForm.classList.remove('hidden');
+
+    await sendMessageToN8n(messageText);
+
+    if (window.innerWidth > 640) {
+      chatInput.focus();
+    }
+  };
+
+  // 'დაწყება' Button click handler
+  startBtn.addEventListener('click', () => {
+    startChatSession('დაწყება');
+  });
+
+  // Send message to n8n Webhook
+  const sendMessageToN8n = async (userMessage) => {
     if (!userMessage) return;
-
-    chatInput.value = '';
 
     // Append User Message to UI
     const userMessageHTML = `
       <div class="flex flex-col gap-1 max-w-[85%] self-end items-end animate-fade-in">
-        <div class="bg-gradient-to-r from-[#1C3D63] to-[#254F7F] text-[#FAF7F2] border border-[#1C3D63] px-4 py-3 rounded-2xl rounded-tr-none text-sm font-medium leading-relaxed shadow-[0_4px_12px_rgba(28,61,99,0.18)]">
+        <div class="bg-gradient-to-r from-[#1C3D63] to-[#254F7F] text-[#FAF7F2] border border-[#1C3D63] px-4 py-2.5 rounded-2xl rounded-tr-none text-sm font-medium leading-relaxed shadow-[0_4px_12px_rgba(28,61,99,0.18)]">
           ${escapeHtml(userMessage)}
         </div>
         <span class="text-[9px] text-[#1C3D63] font-bold uppercase tracking-wider pr-1">თქვენ</span>
@@ -2938,7 +3077,7 @@ function initN8nChat() {
     const typingIndicatorId = 'typing-' + Date.now();
     const typingHTML = `
       <div id="${typingIndicatorId}" class="flex flex-col gap-1 max-w-[80%] self-start animate-fade-in">
-        <div class="bg-[#F4F7F7] border border-[#D8C4B6] text-[#222222] px-5 py-4 rounded-2xl rounded-tl-none shadow-sm">
+        <div class="bg-[#FFFFFF] border border-[#D8C4B6] text-[#222222] px-4 py-3 rounded-2xl rounded-tl-none shadow-sm">
           <div class="chat-typing-dots">
             <span class="chat-typing-dot"></span>
             <span class="chat-typing-dot"></span>
@@ -2951,27 +3090,24 @@ function initN8nChat() {
     chatMessages.insertAdjacentHTML('beforeend', typingHTML);
     scrollChatToBottom();
 
-    // Call n8n Webhook API
     try {
       let botResponseText = 'სამწუხაროდ, კავშირის შეცდომაა. გთხოვთ სცადოთ მოგვიანებით.';
-      
-      if (N8N_WEBHOOK_URL && N8N_WEBHOOK_URL.trim() !== '') {
-        const response = await fetch(N8N_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            message: userMessage,
-            sessionId: sessionId,
-            sourceUrl: window.location.href
-          })
-        });
 
-        if (response.ok) {
-          const data = await response.json();
-          botResponseText = data.output || data.response || data.text || (typeof data === 'string' ? data : JSON.stringify(data));
-        }
+      const response = await fetch(N8N_WEBHOOK_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: userMessage,
+          sessionId: sessionId,
+          sourceUrl: window.location.href
+        })
+      });
+
+      if (response.ok) {
+        const data = await response.json();
+        botResponseText = data.output || data.response || data.text || (typeof data === 'string' ? data : JSON.stringify(data));
       } else {
-        botResponseText = 'AI ასისტენტის ვებჰუკი ჯერ არ არის კონფიგურირებული. გთხოვთ მიუთითოთ n8n Webhook URL კოდში (`src/main.js`).';
+        botResponseText = 'n8n სერვერის პასუხი შეფერხდა. გთხოვთ სცადოთ ხელახლა.';
       }
 
       // Remove typing indicator
@@ -2987,7 +3123,7 @@ function initN8nChat() {
             </div>
             <span class="text-[9px] text-[#1C3D63] font-bold uppercase tracking-wider">IDC ასისტენტი</span>
           </div>
-          <div class="bg-[#F4F7F7] border border-[#D8C4B6] text-[#222222] px-4 py-3 rounded-2xl rounded-tl-none text-sm font-medium leading-relaxed shadow-sm">
+          <div class="bg-[#FFFFFF] border border-[#D8C4B6] text-[#222222] px-4 py-3 rounded-2xl rounded-tl-none text-sm font-medium leading-relaxed shadow-sm">
             ${parseMarkdown(botResponseText)}
           </div>
         </div>
@@ -3003,7 +3139,7 @@ function initN8nChat() {
       const errorMessageHTML = `
         <div class="flex flex-col gap-1 max-w-[85%] self-start animate-fade-in text-red-600">
           <div class="bg-red-50 border border-red-200 px-4 py-3 rounded-2xl rounded-tl-none text-sm font-medium leading-relaxed shadow-sm">
-            კავშირი ვერ დამყარდა n8n სერვერთან. გთხოვთ შეამოწმოთ ვებჰუკის მისამართი და სერვერის სტატუსი.
+            კავშირი ვერ დამყარდა n8n სერვერთან. გთხოვთ შეამოწმოთ სერვერის სტატუსი.
           </div>
           <span class="text-[9px] text-red-500 font-bold uppercase tracking-wider pl-1">სისტემური შეცდომა</span>
         </div>
@@ -3011,6 +3147,16 @@ function initN8nChat() {
       chatMessages.insertAdjacentHTML('beforeend', errorMessageHTML);
       scrollChatToBottom();
     }
+  };
+
+  // Form submit (User sends subsequent messages)
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const userMessage = chatInput.value.trim();
+    if (!userMessage) return;
+
+    chatInput.value = '';
+    await sendMessageToN8n(userMessage);
   });
 
   function scrollChatToBottom() {
@@ -3032,6 +3178,9 @@ function initN8nChat() {
     // Links: [Text](URL) to styled <a>
     html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="inline-flex items-center gap-0.5 text-[#1C3D63] hover:text-[#E0AC6B] underline decoration-[#E0AC6B]/50 transition-all font-semibold">$1<span class="material-symbols-outlined text-[10px] inline-block align-middle ml-0.5">arrow_outward</span></a>');
     
+    // Bullet points: • or * to clean list items
+    html = html.replace(/^[•*]\s*(.+)$/gm, '<div class="flex items-start gap-1.5 my-1"><span class="text-[#E0AC6B] text-xs leading-5">•</span><span>$1</span></div>');
+
     // Newlines to breaks
     html = html.replace(/\n/g, '<br/>');
     

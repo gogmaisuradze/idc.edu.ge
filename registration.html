@@ -3,7 +3,7 @@
 <head>
   <link rel="icon" type="image/png" href="/favicon.png" />
   <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
   <title>რეგისტრაცია - IDC აიდისი</title>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Georgian:wght@100..900&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
@@ -619,7 +619,7 @@
               <label for="reg-name" class="block text-xs font-bold text-[#1C3D63] uppercase tracking-wider">
                 სახელი და გვარი <span class="text-red-500">*</span>
               </label>
-              <input type="text" id="reg-name" name="full_name" required placeholder="მაგ. გიორგი ბერიძე" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-sm text-[#222222] font-medium transition-all shadow-inner outline-none"/>
+              <input type="text" id="reg-name" name="full_name" required placeholder="მაგ. გიორგი ბერიძე" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-base sm:text-sm text-[#222222] font-medium transition-all shadow-inner outline-none"/>
             </div>
 
             <!-- 2. Date of Birth Input -->
@@ -627,7 +627,7 @@
               <label for="reg-dob" class="block text-xs font-bold text-[#1C3D63] uppercase tracking-wider">
                 დაბადების თარიღი <span class="text-red-500">*</span>
               </label>
-              <input type="date" id="reg-dob" name="birth_date" required class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-sm text-[#222222] font-medium transition-all shadow-inner outline-none cursor-pointer"/>
+              <input type="date" id="reg-dob" name="birth_date" required class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-base sm:text-sm text-[#222222] font-medium transition-all shadow-inner outline-none cursor-pointer"/>
             </div>
 
             <!-- 3. Phone Number Input -->
@@ -635,7 +635,7 @@
               <label for="reg-phone" class="block text-xs font-bold text-[#1C3D63] uppercase tracking-wider">
                 ტელეფონის ნომერი <span class="text-red-500">*</span>
               </label>
-              <input type="tel" id="reg-phone" name="phone" required placeholder="მაგ. 599 12 34 56" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-sm text-[#222222] font-medium transition-all shadow-inner outline-none"/>
+              <input type="tel" id="reg-phone" name="phone" required placeholder="მაგ. 599 12 34 56" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-base sm:text-sm text-[#222222] font-medium transition-all shadow-inner outline-none"/>
             </div>
 
             <!-- 4. Course / Service Input (ხელით შესავსები ტექსტური ველი) -->
@@ -643,7 +643,7 @@
               <label for="reg-course" class="block text-xs font-bold text-[#1C3D63] uppercase tracking-wider">
                 რაზე რეგისტრირდებით? <span class="text-red-500">*</span>
               </label>
-              <input type="text" id="reg-course" name="course" required placeholder="მაგ. WAPP ფსიქოთერაპია, ქოუჩინგი, კონფერენცია, არტთერაპია..." class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-sm text-[#222222] font-medium transition-all shadow-inner outline-none"/>
+              <input type="text" id="reg-course" name="course" required placeholder="მაგ. WAPP ფსიქოთერაპია, ქოუჩინგი, კონფერენცია, არტთერაპია..." class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-base sm:text-sm text-[#222222] font-medium transition-all shadow-inner outline-none"/>
             </div>
 
             <!-- Action Buttons: Registration (Submit) and Payment Toggle -->
@@ -728,7 +728,7 @@
                 <div>
                   <label for="reg-payment-custom-amount" class="text-[10px] text-[#8E8276] block uppercase tracking-wider font-semibold mb-1">საფასური / გადასახდელი თანხა</label>
                   <div class="relative">
-                    <input type="text" id="reg-payment-custom-amount" placeholder="მაგ. 80 ₾ (ან სასურველი თანხა)" class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2 text-xs font-bold text-[#1C3D63] placeholder:font-normal placeholder:text-[#8E8276]/70 transition-all shadow-inner outline-none" />
+                    <input type="text" id="reg-payment-custom-amount" placeholder="მაგ. 80 ₾ (ან სასურველი თანხა)" class="w-full bg-white border border-[#D8C4B6] focus:border-[#1C3D63] focus:outline-none rounded-xl px-3 py-2 text-base sm:text-xs font-bold text-[#1C3D63] placeholder:font-normal placeholder:text-[#8E8276]/70 transition-all shadow-inner outline-none" />
                   </div>
                 </div>
 
