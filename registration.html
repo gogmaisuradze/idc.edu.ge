@@ -627,7 +627,7 @@
               <label for="reg-dob" class="block text-xs font-bold text-[#1C3D63] uppercase tracking-wider">
                 დაბადების თარიღი <span class="text-red-500">*</span>
               </label>
-              <input type="date" id="reg-dob" name="birth_date" required class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-base sm:text-sm text-[#222222] font-medium transition-all shadow-inner outline-none cursor-pointer"/>
+              <input type="text" id="reg-dob" name="birth_date" inputmode="numeric" autocomplete="bday" maxlength="10" required placeholder="დდ/თთ/წწწწ (მაგ. 15/05/1995)" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-4 py-3.5 text-base sm:text-sm text-[#222222] font-medium transition-all shadow-inner outline-none"/>
             </div>
 
             <!-- 3. Phone Number Input -->
@@ -1051,8 +1051,54 @@
       const prePhone = urlParams.get("phone");
       const preCourse = urlParams.get("course") || urlParams.get("service") || urlParams.get("topic");
 
+      // DOB formatting & validation helpers (cross-browser, iOS Safari friendly)
+      function formatDobInput(raw) {
+        if (!raw) return "";
+        const trimmed = String(raw).trim();
+        // Convert ISO YYYY-MM-DD to DD/MM/YYYY
+        const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (isoMatch) {
+          return `${isoMatch[3].padStart(2, "0")}/${isoMatch[2].padStart(2, "0")}/${isoMatch[1]}`;
+        }
+        const digits = trimmed.replace(/\D/g, "").slice(0, 8);
+        if (digits.length <= 2) return digits;
+        if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+        return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+      }
+
+      function validateAndFormatDob(raw) {
+        if (!raw) return { valid: false };
+        const trimmed = String(raw).trim();
+        let day, month, year;
+        const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        const dmyMatch = trimmed.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+        if (isoMatch) {
+          year = parseInt(isoMatch[1], 10);
+          month = parseInt(isoMatch[2], 10);
+          day = parseInt(isoMatch[3], 10);
+        } else if (dmyMatch) {
+          day = parseInt(dmyMatch[1], 10);
+          month = parseInt(dmyMatch[2], 10);
+          year = parseInt(dmyMatch[3], 10);
+        } else {
+          return { valid: false };
+        }
+        const currentYear = new Date().getFullYear();
+        if (year < 1900 || year > currentYear || month < 1 || month > 12 || day < 1 || day > 31) {
+          return { valid: false };
+        }
+        const dateObj = new Date(year, month - 1, day);
+        if (dateObj.getFullYear() !== year || dateObj.getMonth() !== month - 1 || dateObj.getDate() !== day) {
+          return { valid: false };
+        }
+        return {
+          valid: true,
+          formatted: `${String(day).padStart(2, "0")}/${String(month).padStart(2, "0")}/${year}`
+        };
+      }
+
       if (preName && nameInput) nameInput.value = preName;
-      if (preDob && dobInput) dobInput.value = preDob;
+      if (preDob && dobInput) dobInput.value = formatDobInput(preDob);
       if (prePhone && phoneInput) phoneInput.value = prePhone;
       if (preCourse && courseInput) courseInput.value = preCourse;
 
@@ -1065,7 +1111,7 @@
           storedFullName = `${storedFirst} ${storedLast}`.trim();
         }
         let storedPhone = localStorage.getItem("idc_user_phone") || localStorage.getItem("user_phone") || "";
-        let storedDob = localStorage.getItem("idc_user_birthdate") || "";
+        let storedDob = localStorage.getItem("idc_user_birthdate") || localStorage.getItem("idc_user_dob") || "";
 
         // Fallback: check saved_profiles from cosmic/balance models
         if (!storedFullName || !storedPhone || !storedDob) {
@@ -1077,14 +1123,14 @@
               if (!storedFullName && p.name) storedFullName = `${p.name} ${p.surname || ''}`.trim();
               if (!storedPhone && p.phone) storedPhone = p.phone;
               if (!storedDob && p.year && p.month && p.day) {
-                storedDob = `${p.year}-${String(p.month).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
+                storedDob = `${String(p.day).padStart(2, '0')}/${String(p.month).padStart(2, '0')}/${p.year}`;
               }
             }
           }
         }
 
         if (nameInput && !nameInput.value && storedFullName) nameInput.value = storedFullName;
-        if (dobInput && !dobInput.value && storedDob) dobInput.value = storedDob;
+        if (dobInput && !dobInput.value && storedDob) dobInput.value = formatDobInput(storedDob);
         if (phoneInput && !phoneInput.value && storedPhone) phoneInput.value = storedPhone;
       } catch (e) {
         console.warn("Registration storage read note:", e);
@@ -1148,7 +1194,13 @@
         });
       }
       if (dobInput) {
-        dobInput.addEventListener("input", saveRegistrationDataLocally);
+        dobInput.addEventListener("input", () => {
+          const formatted = formatDobInput(dobInput.value);
+          if (dobInput.value !== formatted) {
+            dobInput.value = formatted;
+          }
+          saveRegistrationDataLocally();
+        });
         dobInput.addEventListener("change", saveRegistrationDataLocally);
       }
       if (phoneInput) {
@@ -1357,14 +1409,14 @@
             return;
           }
 
-          // Format DOB (DD/MM/YYYY)
-          let formattedDob = dob;
-          if (dob.includes("-")) {
-            const parts = dob.split("-");
-            if (parts.length === 3) {
-              formattedDob = `${parts[2]}/${parts[1]}/${parts[0]}`;
-            }
+          const dobCheck = validateAndFormatDob(dob);
+          if (!dobCheck.valid) {
+            showStatus("⚠️ გთხოვთ მიუთითოთ სწორი დაბადების თარიღი (მაგ: 15/05/1995).", true);
+            if (dobInput) dobInput.focus();
+            return;
           }
+
+          const formattedDob = dobCheck.formatted;
 
           // 3. Phone validation
           let cleanPhone = rawPhone.replace(/\s+/g, "").replace(/-/g, "").replace(/\+/g, "");

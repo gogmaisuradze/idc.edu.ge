@@ -354,6 +354,14 @@ a, button {
 }
 
 /* Universal mobile input size to prevent iOS Safari auto-zoom (font-size >= 16px) */
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+}
+
 @media screen and (max-width: 768px) {
   input[type="text"],
   input[type="email"],

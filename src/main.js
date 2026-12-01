@@ -795,7 +795,7 @@ function initBookingModal() {
                   <label for="booking-client-dob" class="block text-[11px] font-bold text-[#1C3D63] uppercase tracking-wider mb-1">
                     დაბადების თარიღი <span class="text-red-500">*</span>
                   </label>
-                  <input type="date" id="booking-client-dob" name="birth_date" required class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium transition-all shadow-inner cursor-pointer">
+                  <input type="text" id="booking-client-dob" name="birth_date" inputmode="numeric" autocomplete="bday" maxlength="10" required placeholder="დდ/თთ/წწწწ (მაგ. 15/05/1995)" class="w-full bg-[#FAF7F2] border border-[#D8C4B6] focus:border-[#1C3D63] focus:bg-white focus:outline-none rounded-xl px-3 py-2.5 text-base sm:text-xs text-[#222222] font-medium transition-all shadow-inner">
                 </div>
 
                 <div>
@@ -1245,6 +1245,50 @@ function initBookingModal() {
     updateModalQrCode();
   }
 
+  function formatBookingDobInput(raw) {
+    if (!raw) return '';
+    const trimmed = String(raw).trim();
+    const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    if (isoMatch) {
+      return `${isoMatch[3].padStart(2, '0')}/${isoMatch[2].padStart(2, '0')}/${isoMatch[1]}`;
+    }
+    const digits = trimmed.replace(/\D/g, '').slice(0, 8);
+    if (digits.length <= 2) return digits;
+    if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+    return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+  }
+
+  function validateBookingDob(raw) {
+    if (!raw) return { valid: false };
+    const trimmed = String(raw).trim();
+    let day, month, year;
+    const isoMatch = trimmed.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+    const dmyMatch = trimmed.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+    if (isoMatch) {
+      year = parseInt(isoMatch[1], 10);
+      month = parseInt(isoMatch[2], 10);
+      day = parseInt(isoMatch[3], 10);
+    } else if (dmyMatch) {
+      day = parseInt(dmyMatch[1], 10);
+      month = parseInt(dmyMatch[2], 10);
+      year = parseInt(dmyMatch[3], 10);
+    } else {
+      return { valid: false };
+    }
+    const currentYear = new Date().getFullYear();
+    if (year < 1900 || year > currentYear || month < 1 || month > 12 || day < 1 || day > 31) {
+      return { valid: false };
+    }
+    const dateObj = new Date(year, month - 1, day);
+    if (dateObj.getFullYear() !== year || dateObj.getMonth() !== month - 1 || dateObj.getDate() !== day) {
+      return { valid: false };
+    }
+    return {
+      valid: true,
+      formatted: `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`
+    };
+  }
+
   function autoFillBookingClientData() {
     try {
       const nameInput = document.getElementById('booking-client-name');
@@ -1258,7 +1302,7 @@ function initBookingModal() {
       if (!storedFullName && (storedFirst || storedLast)) {
         storedFullName = `${storedFirst} ${storedLast}`.trim();
       }
-      let storedDob = localStorage.getItem('idc_user_dob') || localStorage.getItem('user_dob') || localStorage.getItem('birth_date') || '';
+      let storedDob = localStorage.getItem('idc_user_dob') || localStorage.getItem('idc_user_birthdate') || localStorage.getItem('user_dob') || localStorage.getItem('birth_date') || '';
       let storedPhone = localStorage.getItem('idc_user_phone') || localStorage.getItem('user_phone') || '';
       let storedEmail = localStorage.getItem('idc_user_email') || localStorage.getItem('user_email') || '';
 
@@ -1271,12 +1315,15 @@ function initBookingModal() {
             if (!storedFullName && p.name) storedFullName = `${p.name} ${p.surname || ''}`.trim();
             if (!storedPhone && p.phone) storedPhone = p.phone;
             if (!storedDob && p.dob) storedDob = p.dob;
+            else if (!storedDob && p.year && p.month && p.day) {
+              storedDob = `${String(p.day).padStart(2, '0')}/${String(p.month).padStart(2, '0')}/${p.year}`;
+            }
           }
         }
       }
 
       if (nameInput && !nameInput.value && storedFullName) nameInput.value = storedFullName;
-      if (dobInput && !dobInput.value && storedDob) dobInput.value = storedDob;
+      if (dobInput && !dobInput.value && storedDob) dobInput.value = formatBookingDobInput(storedDob);
       if (phoneInput && !phoneInput.value && storedPhone) phoneInput.value = storedPhone;
       if (emailInput && !emailInput.value && storedEmail) emailInput.value = storedEmail;
     } catch (e) {}
@@ -1361,7 +1408,13 @@ function initBookingModal() {
     });
   }
   if (clientDobInput) {
-    clientDobInput.addEventListener('input', saveBookingDataLocally);
+    clientDobInput.addEventListener('input', () => {
+      const formatted = formatBookingDobInput(clientDobInput.value);
+      if (clientDobInput.value !== formatted) {
+        clientDobInput.value = formatted;
+      }
+      saveBookingDataLocally();
+    });
     clientDobInput.addEventListener('change', saveBookingDataLocally);
   }
   if (clientPhoneInput) {
@@ -1496,6 +1549,14 @@ function initBookingModal() {
       return;
     }
 
+    const dobCheck = validateBookingDob(birthDate);
+    if (!dobCheck.valid) {
+      showToast('⚠️ გთხოვთ მიუთითოთ სწორი დაბადების თარიღი (მაგ: 15/05/1995)');
+      dobInput?.focus();
+      return;
+    }
+    const formattedBirthDate = dobCheck.formatted;
+
     let cleanPhone = rawPhone.replace(/\s+/g, '').replace(/-/g, '').replace(/\+/g, '');
     if (cleanPhone.startsWith('995')) {
       cleanPhone = cleanPhone.substring(3);
@@ -1530,8 +1591,8 @@ function initBookingModal() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           fullName: clientName,
-          birthDate: birthDate,
-          dob: birthDate,
+          birthDate: formattedBirthDate,
+          dob: formattedBirthDate,
           phone: formattedPhone,
           email: clientEmail,
           notes: clientNotes ? (customAmount ? `${clientNotes} [საფასური: ${customAmount}]` : clientNotes) : (customAmount ? `[საფასური: ${customAmount}]` : ''),
@@ -1630,6 +1691,14 @@ function initBookingModal() {
         return;
       }
 
+      const dobCheck = validateBookingDob(birthDate);
+      if (!dobCheck.valid) {
+        showToast('⚠️ გთხოვთ მიუთითოთ სწორი დაბადების თარიღი (მაგ: 15/05/1995)');
+        dobInput?.focus();
+        return;
+      }
+      const formattedBirthDate = dobCheck.formatted;
+
       let cleanPhone = rawPhone.replace(/\s+/g, '').replace(/-/g, '').replace(/\+/g, '');
       if (cleanPhone.startsWith('995')) {
         cleanPhone = cleanPhone.substring(3);
@@ -1661,8 +1730,8 @@ function initBookingModal() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             fullName: clientName,
-            birthDate: birthDate,
-            dob: birthDate,
+            birthDate: formattedBirthDate,
+            dob: formattedBirthDate,
             phone: formattedPhone,
             email: clientEmail,
             notes: clientNotes ? `${clientNotes} [გადახდა დადასტურებულია კლიენტის მიერ${customAmount ? ' · თანხა: ' + customAmount : ''}]` : `[გადახდა დადასტურებულია კლიენტის მიერ${customAmount ? ' · თანხა: ' + customAmount : ''}]`,
@@ -1708,7 +1777,7 @@ function initBookingModal() {
     const notesInput = document.getElementById('booking-client-notes');
 
     if (nameInput && bookingData.name) nameInput.value = bookingData.name;
-    if (dobInput && bookingData.birthDate) dobInput.value = bookingData.birthDate;
+    if (dobInput && bookingData.birthDate) dobInput.value = formatBookingDobInput(bookingData.birthDate);
     if (phoneInput && bookingData.phone && bookingData.phone !== 'N/A') phoneInput.value = bookingData.phone;
     if (emailInput && bookingData.email && bookingData.email !== 'N/A') emailInput.value = bookingData.email;
     if (notesInput && bookingData.message) notesInput.value = bookingData.message;
