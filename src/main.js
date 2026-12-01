@@ -2851,7 +2851,11 @@ function initN8nChat() {
           left: 0 !important;
           right: 0 !important;
         }
-        #n8n-chat-window {
+        #n8n-chat-window.hidden {
+          display: none !important;
+          pointer-events: none !important;
+        }
+        #n8n-chat-widget.chat-opened #n8n-chat-window:not(.hidden) {
           position: fixed !important;
           inset: 0 !important;
           top: 0 !important;

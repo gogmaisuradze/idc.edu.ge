@@ -1010,12 +1010,6 @@
       const phoneInput = document.getElementById("reg-phone");
       const courseInput = document.getElementById("reg-course");
 
-      // Set max date to today for birth date
-      if (dobInput) {
-        const today = new Date().toISOString().split("T")[0];
-        dobInput.setAttribute("max", today);
-      }
-
       const statusDiv = document.getElementById("status-message");
       const submitBtn = document.getElementById("btn-submit-registration");
       const submitBtnText = document.getElementById("btn-submit-text");
